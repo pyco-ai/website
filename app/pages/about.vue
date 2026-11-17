@@ -30,12 +30,13 @@ useSeoMeta({
       </p>
 
       <p>
-        Pyco was started by <a href="https://srothbaum.github.io" class="underline hover:no-underline">Seth Rothbaum</a>,
-        an ML researcher at the University of Pennsylvania.
+        Pyco was started by <a href="https://srothbaum.github.io" class="underline hover:no-underline">Seth Rothbaum</a>
+        (University of Pennsylvania) and Ethan Brown (University of Michigan).
       </p>
 
       <p>
-        Reach out at <a href="mailto:seth@pyco.ai" class="underline hover:no-underline">seth@pyco.ai</a>.
+        Reach out at <a href="mailto:seth@pyco.ai" class="underline hover:no-underline">seth@pyco.ai</a>
+        or <a href="mailto:ethan@pyco.ai" class="underline hover:no-underline">ethan@pyco.ai</a>.
       </p>
     </div>
   </div>

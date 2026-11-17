@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const description = 'Pyco finds model architectures that run fast on the hardware you already have.'
+const description = 'Pyco develops systems that discover and optimize neural network architectures for real hardware.'
 
 useSeoMeta({
   title: 'Pyco',
@@ -10,7 +10,7 @@ useSeoMeta({
 
 const work = [
   { name: 'courte', does: 'Architecture latency prediction', status: 'Pre-release' },
-  { name: 'sen', does: 'Hardware-efficient neural primitive discovery', status: 'Pre-release' },
+  { name: 'sen', does: 'Autonomous neural architecture discovery', status: 'Pre-release' },
 ] as const
 </script>
 
@@ -21,8 +21,9 @@ const work = [
     </div>
 
     <p class="mb-12 max-w-prose leading-relaxed opacity-80">
-      We find model architectures that run fast on the hardware you already have,
-      by predicting how fast a design will run before anyone builds it.
+      We develop systems that discover and optimize neural network architectures for
+      real hardware, combining automated experimentation with hardware performance
+      prediction.
     </p>
 
     <dl class="space-y-4 sm:grid sm:grid-cols-[minmax(0,auto)_auto_auto] sm:justify-start sm:gap-x-6 sm:gap-y-1 sm:space-y-0">
