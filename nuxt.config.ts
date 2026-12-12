@@ -22,7 +22,7 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Pyco develops systems that discover and optimize neural network architectures for real hardware.' },
+        { name: 'description', content: 'Pyco finds model architectures that run fast on the hardware you already have.' },
         { property: 'og:type', content: 'website' },
         { property: 'og:site_name', content: 'Pyco' },
         { property: 'og:image', content: 'https://pyco.ai/og-image-1200x630.png' },
