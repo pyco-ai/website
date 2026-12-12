@@ -10,7 +10,6 @@ useSeoMeta({
 
 const work = [
   { name: 'courte', does: 'Architecture latency prediction', status: 'Pre-release' },
-  { name: 'sen', does: 'Autonomous neural architecture discovery', status: 'Pre-release' },
 ] as const
 </script>
 
