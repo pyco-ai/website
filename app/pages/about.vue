@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const description = 'Why Pyco is searching for smaller units of intelligence that can scale.'
+const description = 'Pyco was founded to make searching for model architectures practical, so they can be found for the hardware they run on.'
 
 useSeoMeta({
   title: 'About',
@@ -10,34 +10,34 @@ useSeoMeta({
 </script>
 
 <template>
-  <div>
-    <h2 class="mb-12 text-lg font-normal">ABOUT</h2>
+  <main>
+    <StrokeField scene="narrowing" />
+    <div class="lane" data-lane />
 
-    <div class="max-w-prose space-y-4 leading-relaxed opacity-80">
+    <div class="column prose-column">
+      <h1 class="title">About</h1>
+
       <p>
-        From Richard Sutton's <em>The Bitter Lesson</em>: across AI history, general
-        methods that can absorb more computation have ultimately pulled far ahead of
-        hand-designed systems. Search and learning turn additional compute into
-        capability; human knowledge may help in the near term, but does not offer the
-        same long-run curve.
+        Neural networks still contain many hand-designed choices, from the overall
+        architecture down to individual operations. The best choices depend on the
+        hardware the model will run on, and searching broadly across them is
+        prohibitively expensive.
       </p>
 
       <p>
-        Foundation models still contain many hand-designed choices, from the architecture
-        and training harness to activation functions. Searching broadly across those
-        choices is prohibitively expensive, and there is no broadly accepted smaller unit
-        to search and then scale up. That is why Pyco was founded.
+        Pyco was founded to make that search practical, so that architectures can be
+        found for the hardware they run on instead of designed by hand.
       </p>
 
       <p>
-        Pyco was started by <a href="https://srothbaum.github.io" class="underline hover:no-underline">Seth Rothbaum</a>
+        Pyco was started by <a href="https://srothbaum.github.io">Seth Rothbaum</a>
         (University of Pennsylvania) and Ethan Brown (University of Michigan).
       </p>
 
       <p>
-        Reach out at <a href="mailto:seth@pyco.ai" class="underline hover:no-underline">seth@pyco.ai</a>
-        or <a href="mailto:ethan@pyco.ai" class="underline hover:no-underline">ethan@pyco.ai</a>.
+        Reach out at <a href="mailto:seth@pyco.ai">seth@pyco.ai</a>
+        or <a href="mailto:ethan@pyco.ai">ethan@pyco.ai</a>.
       </p>
     </div>
-  </div>
+  </main>
 </template>

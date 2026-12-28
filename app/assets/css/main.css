@@ -21,6 +21,265 @@
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+@layer components {
+  /* Layout measures. --vh keeps short windows from squeezing the page. */
+  .page {
+    --vh: max(1svh, 6px);
+    --blue: #6685ff;
+    position: relative;
+    min-height: calc(100 * var(--vh));
+    overflow-x: clip;
+    padding-bottom: calc(9 * var(--vh));
+    background: #fff;
+    color: #000;
+    font-family: var(--font-mono);
+    line-height: 1.6;
+  }
+
+  .stroke-field {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* The one text column every page shares */
+  .column {
+    position: relative;
+    margin-left: 39%;
+    padding-inline: 2vw 4vw;
+  }
+
+  .site-header {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px 32px;
+    padding-block: calc(4 * var(--vh)) calc(2 * var(--vh));
+  }
+
+  .site-symbol {
+    width: auto;
+    height: 44px;
+  }
+
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+
+    a[aria-current] {
+      text-decoration: underline 2px var(--blue);
+      text-underline-offset: 7px;
+    }
+  }
+
+  .title {
+    font-size: clamp(30px, 3.4vw, 54px);
+    line-height: 1.14;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  /* Home */
+  .home .stroke-field {
+    height: calc(100 * var(--vh));
+  }
+
+  .home-copy {
+    margin-top: calc(44 * var(--vh) - 44px);
+    padding-top: calc(5 * var(--vh));
+
+    .title {
+      max-width: 20ch;
+    }
+
+    p {
+      max-width: 48ch;
+      margin-top: 20px;
+    }
+
+    p + p {
+      max-width: none;
+      margin-top: 12px;
+    }
+  }
+
+  /* Inner pages: a slim line of strokes runs through each lane */
+  .lane {
+    height: 42px;
+    margin-top: calc(6 * var(--vh));
+  }
+
+  .site-header + main > .lane:first-of-type {
+    margin-top: calc(4 * var(--vh));
+  }
+
+  .site-header + main > .lane-slim:first-of-type {
+    height: 24px;
+    margin-block: calc(4 * var(--vh) + 9px) 9px;
+  }
+
+  .prose-column {
+    padding-top: calc(5.5 * var(--vh));
+
+    p {
+      max-width: 62ch;
+      margin-top: 20px;
+    }
+
+    .title + p {
+      margin-top: 28px;
+    }
+  }
+
+  /* Keeps the title level with the pages that have a line above it */
+  .no-lane {
+    padding-top: calc(9.5 * var(--vh) + 42px);
+  }
+
+  .muted {
+    color: #595959;
+  }
+
+  .prose-column a,
+  .policy a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .prose-column a:hover,
+  .policy a:hover {
+    text-decoration: underline 2px var(--blue);
+  }
+
+  .person {
+    padding-top: 22px;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      font-size: clamp(22px, 2vw, 30px);
+      letter-spacing: -0.02em;
+    }
+
+    a:hover {
+      text-decoration: underline 2px var(--blue);
+      text-underline-offset: 7px;
+    }
+  }
+
+  .privacy .stroke-field {
+    height: calc(60 * var(--vh));
+  }
+
+  .policy {
+    position: relative;
+    margin-top: calc(5 * var(--vh));
+
+    section {
+      display: grid;
+      grid-template-columns: 35vw minmax(0, 1fr);
+      column-gap: 2vw;
+      padding: 22px 4vw;
+    }
+
+    h2 {
+      padding-right: 20px;
+    }
+
+    p {
+      max-width: 62ch;
+    }
+  }
+
+  /* 760px matches NARROW in app/utils/strokeField.ts */
+  @media (max-width: 760px) {
+    .column {
+      margin-left: 0;
+      padding-inline: 20px;
+    }
+
+    .site-header {
+      gap: 0 20px;
+      padding-block: 20px 6px;
+    }
+
+    .site-symbol {
+      height: 38px;
+    }
+
+    .site-nav {
+      gap: 0 18px;
+    }
+
+    .home-copy {
+      margin-top: calc(47 * var(--vh) - 70px);
+      padding-top: 14px;
+    }
+
+    .home-copy p,
+    .prose-column p,
+    .prose-column .title + p {
+      margin-top: 14px;
+      font-size: 15px;
+    }
+
+    .prose-column .title + p {
+      margin-top: 18px;
+    }
+
+    .lane {
+      height: 36px;
+      margin-top: calc(4 * var(--vh));
+    }
+
+    .site-header + main > .lane:first-of-type {
+      margin-top: calc(4 * var(--vh) - 6px);
+    }
+
+    .site-header + main > .lane-slim:first-of-type {
+      margin-block: calc(4 * var(--vh)) 6px;
+    }
+
+    .prose-column {
+      padding-top: calc(5 * var(--vh));
+    }
+
+    .no-lane {
+      padding-top: calc(9 * var(--vh) + 30px);
+    }
+
+    .policy {
+      margin-top: 16px;
+
+      section {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 4px;
+        padding: 14px 20px;
+      }
+
+      p {
+        color: #333;
+        font-size: 15px;
+      }
+    }
+  }
+}
+
 :focus-visible {
   outline: 2px solid #6685ff;
   outline-offset: 3px;
