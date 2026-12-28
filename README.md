@@ -2,7 +2,7 @@
 
 Pyco is the company. courte, its product, predicts how fast a model architecture will run on given hardware.
 
-Every page uses the same shell: a monospace text column beside the moving pyco logo: a dot field that gathers its own dots into the word, holds, then returns each dot to where it came from. The site is light-only, does not set cookies, and does not load analytics, third-party scripts or third-party fonts (Geist Mono is self-hosted).
+Every page uses the same shell: the symbol and menu above a monospace text column, with moving dotted strokes that narrow into a stream. On the home page the stream gathers into the word pyco; on the other pages it is a slim line. The site is light-only, does not set cookies, and does not load analytics, third-party scripts or third-party fonts (Geist Mono is self-hosted).
 
 ## Stack
 
@@ -41,19 +41,20 @@ website/
 ├─ public/
 │  ├─ favicon.ico, pyco-favicon.svg, apple-touch-icon-180.png
 │  ├─ og-image-1200x630.png
-│  ├─ pyco-lockup-blue.svg
+│  ├─ pyco-lockup-blue.svg, pyco-symbol-blue.svg
 │  ├─ fonts/GeistMono-Regular.woff2, GeistMono-Italic.woff2, OFL.txt
 │  ├─ robots.txt
 │  └─ sitemap.xml
 └─ app/
    ├─ app.vue
    ├─ assets/css/main.css
-   ├─ components/PycoLogoField.vue
-   ├─ utils/pycoLogoField.ts
+   ├─ components/StrokeField.vue
+   ├─ utils/strokeField.ts
    ├─ layouts/default.vue
    └─ pages/
       ├─ index.vue
       ├─ about.vue
+      ├─ contact.vue
       └─ privacy.vue
 ```
 
@@ -61,10 +62,12 @@ Components under `app/` are auto-imported by Nuxt.
 
 ## Where to edit
 
-- Home page projects and copy: `app/pages/index.vue`
+- Home page copy: `app/pages/index.vue`
 - About copy: `app/pages/about.vue`
+- Contact names and emails: `app/pages/contact.vue`
 - Privacy policy: `app/pages/privacy.vue`
-- Shared navigation, footer, and moving-logo settings: `app/layouts/default.vue`
+- Shared navigation: `app/layouts/default.vue`
+- Moving strokes: `app/utils/strokeField.ts`. A page picks a scene with `<StrokeField>` and marks where the slim lines run with `data-lane`
 - Global styling: `app/assets/css/main.css`
 - Default metadata and prerender routes: `nuxt.config.ts`
 

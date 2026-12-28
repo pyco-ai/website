@@ -1,7 +1,5 @@
 <script setup lang="ts">
 const route = useRoute()
-const atHome = computed(() => route.path === '/')
-const year = new Date().getFullYear()
 const canonicalUrl = computed(() => new URL(route.path, 'https://pyco.ai').href)
 
 useHead(() => ({
@@ -9,90 +7,24 @@ useHead(() => ({
   meta: [{ property: 'og:url', content: canonicalUrl.value }],
 }))
 
-const nav = computed(() => {
-  const links = [
-    ...(atHome.value ? [] : [{ label: 'Home', href: '/' }]),
-    { label: 'About', href: '/about' },
-    { label: 'Contact', href: 'mailto:seth@pyco.ai' },
-  ]
-
-  return links.filter((link) => link.href !== route.path)
-})
-
-const legal = computed(() => (
-  route.path === '/privacy' ? [] : [{ label: 'Privacy', href: '/privacy' }]
-))
-
-const reducedMotion = ref(false)
-let reducedMotionQuery: MediaQueryList | undefined
-
-function updateReducedMotion(event: MediaQueryListEvent) {
-  reducedMotion.value = event.matches
-}
-
-onMounted(() => {
-  reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-  reducedMotion.value = reducedMotionQuery.matches
-  reducedMotionQuery.addEventListener('change', updateReducedMotion)
-})
-
-onBeforeUnmount(() => {
-  reducedMotionQuery?.removeEventListener('change', updateReducedMotion)
-})
+const nav = [
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+  { label: 'Privacy', href: '/privacy' },
+]
 </script>
 
 <template>
-  <div class="relative flex min-h-dvh flex-col overflow-hidden md:flex-row">
-    <div
-      class="relative z-10 flex min-h-dvh w-full flex-col bg-white p-8 font-mono text-black md:min-h-0 md:w-1/2"
-    >
-      <header class="mb-8">
-        <h1 class="text-lg font-normal">
-          <img v-if="atHome" src="/pyco-lockup-blue.svg" alt="pyco" width="137" height="40" class="h-10 w-auto">
-          <NuxtLink v-else to="/" class="inline-block">
-            <img src="/pyco-lockup-blue.svg" alt="pyco" width="137" height="40" class="h-10 w-auto">
-          </NuxtLink>
-        </h1>
-      </header>
+  <div class="page">
+    <header class="site-header column" data-clear>
+      <NuxtLink to="/" class="shrink-0">
+        <img src="/pyco-symbol-blue.svg" alt="pyco home" width="38" height="44" class="site-symbol">
+      </NuxtLink>
+      <nav class="site-nav" aria-label="Primary">
+        <NuxtLink v-for="l in nav" :key="l.href" :to="l.href">{{ l.label }}</NuxtLink>
+      </nav>
+    </header>
 
-      <main class="flex-1">
-        <slot />
-      </main>
-
-      <footer class="mt-auto pt-8">
-        <nav class="flex flex-wrap gap-x-4 text-lg" aria-label="Primary">
-          <NuxtLink
-            v-for="l in nav"
-            :key="l.label"
-            :to="l.href"
-            class="hover:underline"
-          >{{ l.label }}</NuxtLink>
-        </nav>
-
-        <div class="mt-4 flex flex-wrap gap-x-4 text-sm opacity-60">
-          <nav v-if="legal.length" aria-label="Legal">
-            <NuxtLink
-              v-for="l in legal"
-              :key="l.label"
-              :to="l.href"
-              class="hover:underline"
-            >{{ l.label }}</NuxtLink>
-          </nav>
-          <span>© {{ year }} Pyco</span>
-        </div>
-      </footer>
-    </div>
-
-    <div
-      class="pointer-events-none relative h-[15vh] w-full bg-white md:h-auto md:min-h-dvh md:w-1/2"
-      aria-hidden="true"
-    >
-      <ClientOnly>
-        <LazyPycoLogoField :reduced-motion="reducedMotion" />
-        <template #fallback>
-          <div class="h-full w-full" />
-        </template>
-      </ClientOnly>
-    </div>
+    <slot />
   </div>
 </template>

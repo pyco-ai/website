@@ -39,25 +39,28 @@ const sections: { heading: string; body: string }[] = [
 </script>
 
 <template>
-  <div>
-    <div class="mb-12">
-      <h2 class="text-lg font-normal">PRIVACY</h2>
-      <p class="opacity-60">Last updated {{ updated }}</p>
+  <main class="privacy">
+    <StrokeField scene="straight" />
+    <div class="lane lane-slim" data-lane />
+
+    <div class="column prose-column">
+      <h1 class="title">Privacy</h1>
+      <p class="muted">Last updated {{ updated }}</p>
     </div>
 
-    <div class="max-w-prose space-y-6">
-      <div v-for="s in sections" :key="s.heading">
-        <h3 class="font-normal">{{ s.heading }}</h3>
-        <p class="mt-1 leading-relaxed opacity-80">{{ s.body }}</p>
-      </div>
+    <div class="policy">
+      <section v-for="s in sections" :key="s.heading">
+        <h2>{{ s.heading }}</h2>
+        <p>{{ s.body }}</p>
+      </section>
 
-      <div>
-        <h3 class="font-normal">Contact</h3>
-        <p class="mt-1 leading-relaxed opacity-80">
+      <section>
+        <h2>Contact</h2>
+        <p>
           Questions about this policy go to
-          <a href="mailto:seth@pyco.ai" class="underline hover:no-underline">seth@pyco.ai</a>.
+          <a href="mailto:seth@pyco.ai">seth@pyco.ai</a>.
         </p>
-      </div>
+      </section>
     </div>
-  </div>
+  </main>
 </template>
