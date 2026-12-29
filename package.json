@@ -24,5 +24,8 @@
     "readdir-glob": {
       "minimatch": "^11.0.12"
     }
+  },
+  "dependencies": {
+    "@netlify/identity": "^2.0.1"
   }
 }

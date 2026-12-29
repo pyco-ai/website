@@ -23,6 +23,7 @@ const nav = [
       <nav class="site-nav" aria-label="Primary">
         <NuxtLink v-for="l in nav" :key="l.href" :to="l.href">{{ l.label }}</NuxtLink>
       </nav>
+      <NuxtLink to="/sign-in" class="site-signin">Sign in</NuxtLink>
     </header>
 
     <slot />
