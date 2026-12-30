@@ -15,7 +15,7 @@ useSeoMeta({
 // sign-in has lapsed here with #in, which always shows the form, so the two pages can't send each other back and forth.
 useHead({ script: [{ innerHTML: "window.__hash=location.hash;if(!location.hash&&/(^|; )nf_(jwt|refresh)=/.test(document.cookie))location.replace('/dashboard/')", tagPosition: 'head' }] })
 
-type Mode = 'in' | 'up' | 'forgot' | 'sent' | 'check' | 'reset' | 'invite' | 'out' | 'expired'
+type Mode = 'in' | 'up' | 'forgot' | 'sent' | 'check' | 'reset' | 'invite' | 'out' | 'expired' | 'wait' | 'joined'
 
 const DASH = '/dashboard/'
 const mode = ref<Mode>('in')
@@ -37,12 +37,21 @@ const heading = computed(() => ({
   invite: 'Choose a password',
   out: 'You are signed out',
   expired: 'That link has expired',
+  wait: 'The dashboard is not open yet',
+  joined: 'You are on the waitlist',
 }[mode.value]))
 
 function go(m: Mode) {
   error.value = ''
   password.value = ''
   mode.value = m
+}
+
+async function signOut() {
+  try { await logout() }
+  catch { /* cookies are cleared even when the call fails */ }
+  document.documentElement.classList.remove('signed-in')
+  go('out')
 }
 
 function next() {
@@ -102,6 +111,10 @@ async function submit() {
       await acceptInvite(inviteToken, password.value)
       next()
     }
+    else if (mode.value === 'wait') {
+      await updateUser({ data: { waitlist: new Date().toISOString() } })
+      go('joined')
+    }
   }
   catch (err) {
     error.value = say(err)
@@ -122,6 +135,17 @@ async function init() {
     mode.value = 'out'
   }
   else if (h === 'reset' || h === 'expired' || h === 'up') mode.value = h
+  else if (h === 'wait') {
+    // The dashboard sends signed-in accounts without access here
+    try {
+      const u = await getUser()
+      if (u) {
+        email.value = u.email || ''
+        mode.value = u.userMetadata?.waitlist ? 'joined' : 'wait'
+      }
+    }
+    catch { /* fall through to the sign-in form */ }
+  }
   else if (h.startsWith('invite=')) {
     inviteToken = decodeURIComponent(h.slice(7))
     mode.value = inviteToken ? 'invite' : 'expired'
@@ -190,6 +214,16 @@ onMounted(init)
           <p class="soft hint">At least 8 characters.</p>
           <p class="error" role="alert">{{ error }}</p>
           <button class="primary" :disabled="busy">Save and continue</button>
+        </template>
+
+        <template v-else-if="mode === 'wait' || mode === 'joined'">
+          <p class="soft lead">
+            <template v-if="mode === 'wait'">You are signed in as {{ email }}. We are opening the Pyco dashboard to a small group of teams first. Join the waitlist and we will email you when your access is ready.</template>
+            <template v-else>We will email {{ email }} when your access to the Pyco dashboard is ready.</template>
+          </p>
+          <p class="error" role="alert">{{ error }}</p>
+          <button v-if="mode === 'wait'" class="primary" :disabled="busy">Join the waitlist</button>
+          <p class="soft switch"><button type="button" class="link" @click="signOut">Sign out</button></p>
         </template>
 
         <template v-else>
