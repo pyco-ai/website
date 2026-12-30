@@ -13,7 +13,7 @@ const updated = 'December 2026'
 const sections: { heading: string; body: string }[] = [
   {
     heading: 'What we collect',
-    body: 'If you create an account on the Pyco dashboard, we keep your email address, the name you give us (optional), the dates you signed up and last signed in, and whether you joined the dashboard waitlist. Your password is held by our sign-in provider in hashed form; we never see it. The public pages of this site collect nothing: no forms, no analytics, and no tracking scripts.',
+    body: 'If you create an account on the Pyco dashboard, we keep your email address, the name you give us (optional), the dates you signed up and last signed in, and, if you join the dashboard waitlist, the date you joined. The waitlist (your email, name and that date) is kept on Netlify, our hosting provider. Your password is held by our sign-in provider in hashed form; we never see it. The public pages of this site collect nothing: no forms, no analytics, and no tracking scripts.',
   },
   {
     heading: 'Your projects',
