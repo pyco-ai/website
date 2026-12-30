@@ -17,7 +17,7 @@ const sections: { heading: string; body: string }[] = [
   },
   {
     heading: 'Your projects',
-    body: 'Projects, designs, measured times, images and anything else you enter in the dashboard are saved to your account, so they follow you to any browser where you sign in. They are stored on Netlify, our hosting provider, and a working copy is kept in your browser. Only you can open them. Deleting a project removes it from your account. Files you export are saved to your device.',
+    body: 'Projects, designs, model files you upload, measured times, images and anything else you enter in the dashboard are saved to your account, so they follow you to any browser where you sign in. They are stored on Netlify, our hosting provider, and a working copy is kept in your browser. Only you can open them. To predict times, the graph of a model file (never your data) is also sent to our prediction service on Render, which keeps nothing after it answers. Deleting a project removes it from your account. Files you export are saved to your device.',
   },
   {
     heading: 'Cookies',
