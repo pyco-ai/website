@@ -330,3 +330,7 @@
     scroll-behavior: auto;
   }
 }
+
+.site-in { display: none !important; }
+.signed-in .site-in { display: inline-flex !important; }
+.signed-in .site-out { display: none !important; }

@@ -11,7 +11,9 @@ useSeoMeta({
   robots: 'noindex',
 })
 // Keep the address hash from the moment the page starts loading: the router can drop it for a moment while it settles
-useHead({ script: [{ innerHTML: 'window.__hash=location.hash', tagPosition: 'head' }] })
+// Someone already signed in goes straight to the dashboard, before this page paints. The dashboard sends people whose
+// sign-in has lapsed here with #in, which always shows the form, so the two pages can't send each other back and forth.
+useHead({ script: [{ innerHTML: "window.__hash=location.hash;if(!location.hash&&/(^|; )nf_(jwt|refresh)=/.test(document.cookie))location.replace('/dashboard/')", tagPosition: 'head' }] })
 
 type Mode = 'in' | 'up' | 'forgot' | 'sent' | 'check' | 'reset' | 'invite' | 'out' | 'expired'
 
@@ -44,7 +46,7 @@ function go(m: Mode) {
 }
 
 function next() {
-  window.location.assign(DASH)
+  window.location.replace(DASH)
 }
 
 function say(e: unknown) {
@@ -124,7 +126,7 @@ async function init() {
     inviteToken = decodeURIComponent(h.slice(7))
     mode.value = inviteToken ? 'invite' : 'expired'
   }
-  else {
+  else if (h !== 'in') {
     try {
       if (await getUser()) return next()
     }

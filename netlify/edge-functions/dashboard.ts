@@ -4,7 +4,7 @@ import { getUser } from '@netlify/identity'
 export default async (req: Request, context: { next: () => Promise<Response> }) => {
   const user = await getUser()
   if (!user) {
-    return Response.redirect(new URL('/sign-in', req.url), 302)
+    return Response.redirect(new URL('/sign-in#in', req.url), 302)
   }
   const res = await context.next()
   if (!(res.headers.get('content-type') || '').includes('text/html')) return res
