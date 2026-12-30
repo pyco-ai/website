@@ -11,7 +11,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/about', '/contact', '/privacy', '/sign-in'],
+      routes: ['/', '/about', '/contact', '/privacy', '/sign-in', '/waitlist'],
       // The dashboard is a plain file in public/, served behind sign in, so the crawler must not try to build it
       ignore: ['/dashboard'],
     },

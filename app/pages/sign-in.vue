@@ -47,6 +47,13 @@ function go(m: Mode) {
   mode.value = m
 }
 
+// The waitlist is kept on our side, one entry per email; the account also notes the date
+async function joinWaitlist() {
+  const r = await fetch('/api/waitlist', { method: 'POST' })
+  if (!r.ok) throw new Error('waitlist')
+  await updateUser({ data: { waitlist: new Date().toISOString() } }).catch(() => {})
+}
+
 async function signOut() {
   try { await logout() }
   catch { /* cookies are cleared even when the call fails */ }
@@ -112,7 +119,7 @@ async function submit() {
       next()
     }
     else if (mode.value === 'wait') {
-      await updateUser({ data: { waitlist: new Date().toISOString() } })
+      await joinWaitlist()
       go('joined')
     }
   }
@@ -141,7 +148,13 @@ async function init() {
       const u = await getUser()
       if (u) {
         email.value = u.email || ''
-        mode.value = u.userMetadata?.waitlist ? 'joined' : 'wait'
+        const me = await fetch('/api/waitlist?me', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+        // Let in since they joined: go straight to the dashboard
+        if (me?.allowed) return next()
+        const joined = !!(me?.joined || u.userMetadata?.waitlist)
+        // Joined before the list was kept on our side: copy them over so nobody is lost
+        if (joined && me && !me.joined) await joinWaitlist().catch(() => {})
+        mode.value = joined ? 'joined' : 'wait'
       }
     }
     catch { /* fall through to the sign-in form */ }
