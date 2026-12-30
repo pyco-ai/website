@@ -17,7 +17,7 @@ const sections: { heading: string; body: string }[] = [
   },
   {
     heading: 'Your projects',
-    body: 'Projects, designs, measured times and anything else you enter in the dashboard are saved in your own browser, on your device. They are not sent to us. Clearing your browser data removes them, and they do not follow you to another browser or device. Files you export are saved to your device.',
+    body: 'Projects, designs, measured times, images and anything else you enter in the dashboard are saved to your account, so they follow you to any browser where you sign in. They are stored on Netlify, our hosting provider, and a working copy is kept in your browser. Only you can open them. Deleting a project removes it from your account. Files you export are saved to your device.',
   },
   {
     heading: 'Cookies',
@@ -37,11 +37,11 @@ const sections: { heading: string; body: string }[] = [
   },
   {
     heading: 'Third parties',
-    body: 'Netlify hosts this site and runs sign-in for the dashboard, so it processes your account details on our behalf. We do not sell or share personal information with anyone else. We have no advertising partners and run no third-party scripts.',
+    body: 'Netlify hosts this site, runs sign-in for the dashboard and stores your saved projects, so it processes them on our behalf. We do not sell or share personal information with anyone else. We have no advertising partners and run no third-party scripts.',
   },
   {
     heading: 'Keeping and deleting your data',
-    body: 'We keep your account until you ask us to delete it. Write to the address below and we will delete your account and its details. Projects in your browser are yours to remove at any time.',
+    body: 'We keep your account until you ask us to delete it. Write to the address below and we will delete your account, its details and its saved projects. You can delete any project yourself at any time.',
   },
   {
     heading: 'Your rights',
