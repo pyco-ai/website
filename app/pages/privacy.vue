@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const description = 'How Pyco handles data and protects the privacy of visitors to pyco.ai and users of the Courte dashboard.'
+const description = 'How Pyco handles data and protects the privacy of visitors to pyco.ai and users of the Pyco dashboard.'
 
 useSeoMeta({
   title: 'Privacy',
@@ -13,7 +13,7 @@ const updated = 'December 2026'
 const sections: { heading: string; body: string }[] = [
   {
     heading: 'What we collect',
-    body: 'If you create an account for the Courte dashboard, we keep your email address, the name you give us (optional), and the dates you signed up and last signed in. Your password is held by our sign-in provider in hashed form; we never see it. The public pages of this site collect nothing: no forms, no analytics, and no tracking scripts.',
+    body: 'If you create an account on the Pyco dashboard, we keep your email address, the name you give us (optional), and the dates you signed up and last signed in. Your password is held by our sign-in provider in hashed form; we never see it. The public pages of this site collect nothing: no forms, no analytics, and no tracking scripts.',
   },
   {
     heading: 'Your projects',
