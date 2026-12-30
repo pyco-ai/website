@@ -7,7 +7,7 @@ import {
 definePageMeta({ layout: false })
 useSeoMeta({
   title: 'Sign in',
-  description: 'Sign in to Courte, the Pyco dashboard.',
+  description: 'Sign in to the Pyco dashboard.',
   robots: 'noindex',
 })
 // Keep the address hash from the moment the page starts loading: the router can drop it for a moment while it settles
@@ -28,7 +28,7 @@ const ready = ref(false)
 let inviteToken = ''
 
 const heading = computed(() => ({
-  in: 'Sign in to Courte',
+  in: 'Sign in to Pyco',
   up: 'Create your account',
   forgot: 'Reset your password',
   sent: 'Check your inbox',
@@ -144,7 +144,7 @@ onMounted(init)
     <div class="auth-side">
       <NuxtLink to="/" class="auth-home" aria-label="Back to pyco.ai">
         <img src="/pyco-symbol-blue.svg" alt="" width="26" height="30">
-        <span>courte</span>
+        <span>pyco</span>
       </NuxtLink>
 
       <form class="auth-form" novalidate :aria-busy="busy" @submit.prevent="submit">
@@ -166,7 +166,7 @@ onMounted(init)
           <p class="error" role="alert">{{ error }}</p>
           <button class="primary" :disabled="busy || !ready">{{ mode === 'in' ? 'Sign in' : 'Create account' }}</button>
           <p class="soft switch">
-            <template v-if="mode === 'in'">New to Courte? <button type="button" class="link" @click="go('up')">Create an account</button></template>
+            <template v-if="mode === 'in'">New to Pyco? <button type="button" class="link" @click="go('up')">Create an account</button></template>
             <template v-else>Already have an account? <button type="button" class="link" @click="go('in')">Sign in</button></template>
           </p>
           <p v-if="mode === 'up'" class="soft fine">
@@ -197,7 +197,7 @@ onMounted(init)
             <template v-if="mode === 'check'">We sent a confirmation link to {{ email.trim() }}. Open it to finish creating your account. It can take a minute to arrive.</template>
             <template v-else-if="mode === 'sent'">If an account exists for {{ email.trim() }}, a link to choose a new password is on its way.</template>
             <template v-else-if="mode === 'expired'">Links in our emails work once and expire after a while. Sign in, or ask for a new link.</template>
-            <template v-else>Thanks for using Courte.</template>
+            <template v-else>Thanks for using Pyco.</template>
           </p>
           <button type="button" class="primary" @click="go('in')">Back to sign in</button>
         </template>
