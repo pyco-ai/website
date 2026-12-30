@@ -6,6 +6,14 @@ useHead(() => ({
   link: [{ rel: 'canonical', href: canonicalUrl.value }],
   meta: [{ property: 'og:url', content: canonicalUrl.value }],
 }))
+// Signed-in visitors see Dashboard where everyone else sees Sign in. The sign-in cookie is readable by the page, so this
+// is set before the header paints, and again when the browser restores the page from its back and forward cache.
+useHead({
+  script: [{
+    innerHTML: "(function(){var f=function(){document.documentElement.classList.toggle('signed-in',/(^|; )nf_(jwt|refresh)=/.test(document.cookie))};f();addEventListener('pageshow',f)})()",
+    tagPosition: 'head',
+  }],
+})
 
 const nav = [
   { label: 'About', href: '/about' },
@@ -23,7 +31,8 @@ const nav = [
       <nav class="site-nav" aria-label="Primary">
         <NuxtLink v-for="l in nav" :key="l.href" :to="l.href">{{ l.label }}</NuxtLink>
       </nav>
-      <NuxtLink to="/sign-in" class="site-signin">Sign in</NuxtLink>
+      <a href="/sign-in" class="site-signin site-out">Sign in</a>
+      <a href="/dashboard/" class="site-signin site-in">Dashboard</a>
     </header>
 
     <slot />
