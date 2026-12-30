@@ -76,3 +76,9 @@ The privacy page is accurate only while the site has no analytics, forms, accoun
 ## Deployment
 
 Netlify builds the `master` branch with `npm run generate` and publishes `dist`; plain local generation writes `.output/public`. The security and cache headers live in `netlify.toml` so deployment settings stay versioned with the site.
+
+## Dashboard and sign-in
+
+- `/sign-in` (app/pages/sign-in.vue) signs people up and in with Netlify Identity. Identity must be enabled in the Netlify site settings.
+- `/dashboard/` is the Courte dashboard, a single built file at public/dashboard/index.html. The edge function in netlify/edge-functions/dashboard.ts only serves it to a signed-in account and sends everyone else to `/sign-in`.
+- Links in sign-in emails are finished by app/plugins/auth-callback.client.ts on whichever page they land.

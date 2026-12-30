@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const description = 'How Pyco handles data and protects the privacy of visitors to pyco.ai.'
+const description = 'How Pyco handles data and protects the privacy of visitors to pyco.ai and users of the Courte dashboard.'
 
 useSeoMeta({
   title: 'Privacy',
@@ -8,12 +8,24 @@ useSeoMeta({
   ogDescription: description,
 })
 
-const updated = 'July 2026'
+const updated = 'December 2026'
 
 const sections: { heading: string; body: string }[] = [
   {
     heading: 'What we collect',
-    body: 'Nothing. This site is a set of static files. There are no accounts, no forms, no analytics, and no tracking scripts. We do not set cookies, and nothing you do here is recorded by us.',
+    body: 'If you create an account for the Courte dashboard, we keep your email address, the name you give us (optional), and the dates you signed up and last signed in. Your password is held by our sign-in provider in hashed form; we never see it. The public pages of this site collect nothing: no forms, no analytics, and no tracking scripts.',
+  },
+  {
+    heading: 'Your projects',
+    body: 'Projects, designs, measured times and anything else you enter in the dashboard are saved in your own browser, on your device. They are not sent to us. Clearing your browser data removes them, and they do not follow you to another browser or device. Files you export are saved to your device.',
+  },
+  {
+    heading: 'Cookies',
+    body: 'When you sign in, two cookies keep you signed in: nf_jwt and nf_refresh. They are used only for sign-in and are removed when you sign out. We set no other cookies, and none on the public pages.',
+  },
+  {
+    heading: 'Emails we send',
+    body: 'We send account emails only: confirming your address, resetting your password, or an invitation you were sent. They come from our sign-in provider. We do not send newsletters or marketing.',
   },
   {
     heading: 'Server logs',
@@ -25,11 +37,15 @@ const sections: { heading: string; body: string }[] = [
   },
   {
     heading: 'Third parties',
-    body: 'We do not sell or share personal information. We have no advertising partners and run no third-party scripts on this site.',
+    body: 'Netlify hosts this site and runs sign-in for the dashboard, so it processes your account details on our behalf. We do not sell or share personal information with anyone else. We have no advertising partners and run no third-party scripts.',
+  },
+  {
+    heading: 'Keeping and deleting your data',
+    body: 'We keep your account until you ask us to delete it. Write to the address below and we will delete your account and its details. Projects in your browser are yours to remove at any time.',
   },
   {
     heading: 'Your rights',
-    body: 'If you are in the EU, UK, or California, you have the right to ask what personal information we hold about you, to have it corrected, and to have it deleted. Since the only thing we are likely to hold is an email you sent us, such a request is usually quick to honour; write to the address below.',
+    body: 'If you are in the EU, UK, or California, you have the right to ask what personal information we hold about you, to have it corrected, and to have it deleted. Write to the address below and we will answer promptly.',
   },
   {
     heading: 'Changes',
