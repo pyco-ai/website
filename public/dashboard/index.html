@@ -86,7 +86,7 @@ const dimsOf=s=>Object.fromEntries(String(s||'').split(/[,\s]+/).map(x=>x.split(
 const b64=buf=>{let s='';const a=new Uint8Array(buf);for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode(...a.subarray(i,i+32768));return btoa(s)},unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
 const upWait=ms=>new Promise(r=>setTimeout(r,ms));
 async function predict1(buf,g,dims,name){for(let i=0;i<6;i++){const r=await fetch(`/api/predict?gpu=${encodeURIComponent(gn(g))}&dims=${encodeURIComponent(dims)}&name=${encodeURIComponent(name)}`,{method:'POST',body:buf}).catch(()=>null);
-const j=r?await r.json().catch(()=>({})):{error:'No connection. Check your network and try again.'};if(r?.ok)return j;if(r?.status===503&&/starting up/i.test(j.error||'')){say('Courte is starting up. This takes about a minute.');await upWait(15e3);continue}throw new Error(j.error||'This file could not be predicted.')}throw new Error('Courte did not start in time. Try again in a minute.')}
+const j=r?await r.json().catch(()=>({})):{error:'No connection. Check your network and try again.'};if(r?.ok)return j;if(r&&[502,503,504].includes(r.status)&&!/not set up/i.test(j.error||'')){say('Courte is starting up. This takes about a minute.');await upWait(15e3);continue}throw new Error(j.error||'This file could not be predicted.')}throw new Error('Courte did not start in time. Try again in a minute.')}
 const kinds=j=>{const o={};for(const k of j.kernels||[]){const l=KL[k.kernel]||k.kernel;o[l]=(o[l]||0)+k.us}return o};
 function putG(u,g,j){const o=kinds(j);for(const l of Object.keys(o))if(!u.k.some(k=>k[0]===l))u.k.push([l,'',1,-1,Array(12).fill(null),0]);for(const k of u.k)k[4][g]=o[k[0]]??0;if(j.partial)u.part=1}
 let UPB=0;
