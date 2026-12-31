@@ -305,10 +305,8 @@ onMounted(init)
 }
 
 h1 {
-  margin-bottom: 24px;
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 32px;
+  margin-bottom: 28px;
+  font: 400 30px/36px "Geist Mono", ui-monospace, monospace;
   letter-spacing: -0.02em;
 }
 
@@ -329,15 +327,17 @@ label {
   height: 40px;
   margin-bottom: 16px;
   padding: 0 12px;
-  border: 1px solid #d3d6dd;
-  border-radius: 6px;
+  border: 0;
+  border-bottom: 2px solid #c9d3fb;
+  border-radius: 0;
+  background: #f5f7ff;
   font: inherit;
+  font-size: 15px;
 }
 
 .field:focus {
-  border-color: var(--blue);
-  outline: 2px solid #c9d3fb;
-  outline-offset: 0;
+  border-bottom-color: var(--blue);
+  outline: 0;
 }
 
 .hint {
@@ -354,8 +354,8 @@ label {
 
 .primary {
   width: 100%;
-  height: 40px;
-  border-radius: 6px;
+  height: 42px;
+  border-radius: 0;
   background: var(--blue);
   color: #fff;
   font-weight: 500;
