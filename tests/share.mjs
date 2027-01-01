@@ -1,0 +1,56 @@
+// Checks shared projects (netlify/lib/share.ts) with an in-memory store. Run: node --experimental-strip-types tests/share.mjs
+import { handle, list, MAX_PROJECT } from '../netlify/lib/share.ts'
+const ok = (c, m) => { console.log((c ? 'ok    ' : 'FAIL  ') + m); if (!c) process.exitCode = 1 }
+const mem = new Map(); let n = 0
+const store = { async getWithMetadata(k) { return mem.get(k) ?? null }, async set(k, v, o) { const e = mem.get(k); if ((o.onlyIfNew && e) || (o.onlyIfMatch && e?.etag !== o.onlyIfMatch)) return { modified: false }; const etag = 'e' + ++n; mem.set(k, { data: v, etag }); return { modified: true, etag } }, async delete(k) { mem.delete(k) } }
+const A = { id: 'a', email: 'Ethan@pyco.ai', user_metadata: { full_name: 'Ethan' } }, B = { id: 'b', email: 'seth@pyco.ai' }, C = { id: 'c', email: 'view@pyco.ai' }, X = { id: 'x', email: 'stranger@pyco.ai' }
+const yes = () => true
+const call = async (u, method, path = '', body) => { const r = await handle(new Request('http://x/api/projects' + path, { method, body: body === undefined ? undefined : JSON.stringify(body) }), u, yes, store); return { s: r.status, j: await r.json() } }
+const doc = (over = {}) => ({ proj: { u: 'p1', n: 'Shared one', m: [], x: [], ...over }, nm: {}, ms: {} })
+
+ok((await call(null, 'GET')).s === 401, 'signed out: 401')
+ok((await handle(new Request('http://x/api/projects'), A, () => false, store)).status === 403, 'no dashboard access: 403')
+ok((await call(A, 'POST', '', { doc: { proj: { u: 'p1' } } })).s === 400, 'not a project: 400')
+const c1 = await call(A, 'POST', '', { doc: doc() })
+ok(c1.s === 200 && c1.j.role === 'owner' && c1.j.owner.email === 'ethan@pyco.ai', 'owner shares a project')
+ok((await call(B, 'POST', '', { doc: doc() })).s === 409, 'someone else cannot claim the same project')
+ok((await call(B, 'GET', '/p1')).s === 404, 'not shared yet: others get 404')
+ok((await call(B, 'PUT', '/p1', { doc: doc(), etag: c1.j.etag })).s === 404, 'not shared yet: others cannot save')
+ok((await call(B, 'POST', '/p1/people', { email: 'x@pyco.ai', role: 'edit' })).s === 404, 'non-member cannot add people')
+ok((await call(A, 'POST', '/p1/people', { email: 'not an email', role: 'edit' })).s === 400, 'bad email: 400')
+ok((await call(A, 'POST', '/p1/people', { email: 'seth@pyco.ai', role: 'owner' })).s === 400, 'bad role: 400')
+ok((await call(A, 'POST', '/p1/people', { email: 'ETHAN@pyco.ai', role: 'edit' })).s === 400, 'cannot add the owner')
+const add = await call(A, 'POST', '/p1/people', { email: ' Seth@Pyco.ai ', role: 'edit' })
+ok(add.s === 200 && add.j.people.map(p => p.email + ':' + p.role).join() === 'ethan@pyco.ai:owner,seth@pyco.ai:edit', 'owner gives edit access (email case ignored)')
+await call(A, 'POST', '/p1/people', { email: 'view@pyco.ai', role: 'view' })
+await call(A, 'POST', '/p1/people', { email: 'nobody-yet@pyco.ai', role: 'view' })
+ok(JSON.parse(mem.get('share/i/nobody-yet@pyco.ai').data)[0] === 'p1', 'an email with no account yet is kept, ready for when they sign in')
+const lb = await list(store, B)
+ok(lb.length === 1 && lb[0].role === 'edit' && JSON.parse(lb[0].doc).proj.n === 'Shared one', 'editor sees it in their list')
+ok((await list(store, X)).length === 0, 'an account it is not shared with sees nothing')
+const sv = await call(B, 'PUT', '/p1', { doc: doc({ n: 'Renamed by Seth' }), etag: lb[0].etag })
+ok(sv.s === 200 && sv.j.etag, 'editor saves')
+const stale = await call(A, 'PUT', '/p1', { doc: doc({ n: 'Ethan old' }), etag: c1.j.etag })
+ok(stale.s === 409 && JSON.parse(stale.j.doc).proj.n === 'Renamed by Seth' && JSON.parse(stale.j.doc).by.email === 'seth@pyco.ai', 'stale save: 409 with the other person\'s copy, and who saved it')
+ok((await call(A, 'PUT', '/p1', { doc: doc(), etag: null })).s === 400, 'a save must name its version')
+ok((await call(B, 'PUT', '/p1', { doc: doc({ u: 'p2' }), etag: sv.j.etag })).s === 400, 'cannot save another project into this one')
+ok((await call(C, 'PUT', '/p1', { doc: doc({ n: 'viewer' }), etag: sv.j.etag })).s === 403, 'viewer cannot save: 403')
+ok((await call(C, 'GET', '/p1')).j.role === 'view', 'viewer can read')
+ok((await call(B, 'POST', '/p1/people', { email: 'x@pyco.ai', role: 'edit' })).s === 403, 'editor cannot change who has access')
+ok((await call(B, 'DELETE', '/p1/people/view@pyco.ai')).s === 403, 'editor cannot remove people')
+ok((await call(A, 'POST', '/p1/people', { email: 'view@pyco.ai', role: 'edit' })).j.people.find(p => p.email === 'view@pyco.ai').role === 'edit', 'owner changes access')
+await call(A, 'POST', '/p1/people', { email: 'view@pyco.ai', role: 'view' })
+const rm = await call(A, 'DELETE', '/p1/people/view@pyco.ai')
+ok(rm.s === 200 && !rm.j.people.some(p => p.email === 'view@pyco.ai') && (await call(C, 'GET', '/p1')).s === 404 && (await list(store, C)).length === 0, 'owner removes someone: they lose access at once')
+ok((await call(A, 'PUT', '/p1', { doc: { ...doc(), x: 'a'.repeat(MAX_PROJECT) }, etag: 'e' })).s === 413, 'too large: 413')
+const lv = await call(B, 'DELETE', '/p1')
+ok(lv.s === 200 && lv.j.left && (await list(store, B)).length === 0 && (await call(A, 'GET', '/p1')).s === 200, 'editor leaves; the project stays for the owner')
+await call(A, 'POST', '/p1/people', { email: 'seth@pyco.ai', role: 'edit' })
+const del = await call(A, 'DELETE', '/p1')
+ok(del.s === 200 && del.j.deleted && !mem.has('share/d/p1') && !mem.has('share/m/p1'), 'owner deletes for everyone')
+ok((await list(store, B)).length === 0 && (await list(store, A)).length === 0 && !mem.has('share/i/seth@pyco.ai'), 'it leaves every list')
+ok((await call(A, 'GET', '/..%2Fsecret')).s === 404, 'odd ids: 404')
+// Two owners racing to add people do not lose either change
+await call(A, 'POST', '', { doc: doc({ u: 'p3' }) })
+await Promise.all([call(A, 'POST', '/p3/people', { email: 'one@pyco.ai', role: 'edit' }), call(A, 'POST', '/p3/people', { email: 'two@pyco.ai', role: 'view' })])
+ok((await call(A, 'GET', '/p3')).j.people.length === 3, 'two access changes at once both stick')
