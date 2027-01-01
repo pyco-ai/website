@@ -62,9 +62,10 @@ export async function handle(req: Request, user: Who, allowed: (u: Who) => boole
   return json({ error: 'Method not allowed.' }, 405)
 }
 
-// What the dashboard page needs before its own script runs: the saved document, and sync.js, which keeps it saved
-export function inject(html: string, saved: { doc: string | null, etag: string | null }, email: string) {
-  const data = JSON.stringify({ ...saved, email }).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')
+// What the dashboard page needs before its own script runs: the saved document, the projects shared with this
+// account, and sync.js, which keeps it saved
+export function inject(html: string, saved: { doc: string | null, etag: string | null }, email: string, shared: unknown[] = []) {
+  const data = JSON.stringify({ ...saved, email, shared }).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')
   const tag = `<script>window.__PYCO_SAVED__=${data}</script><script src="/dashboard/sync.js"></script>`
   const at = html.indexOf('<script>')
   return at < 0 ? html : html.slice(0, at) + tag + html.slice(at)

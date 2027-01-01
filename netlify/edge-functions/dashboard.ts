@@ -1,6 +1,7 @@
 import { getStore } from '@netlify/blobs'
 import { getUser } from '@netlify/identity'
 import { allowed } from '../lib/access.ts'
+import { list } from '../lib/share.ts'
 import { inject, load, storeName, type Store } from '../lib/workspace.ts'
 
 // The dashboard only loads for a signed-in account that has access (see netlify/lib/access.ts). Everyone else is sent
@@ -21,7 +22,7 @@ export default async (req: Request, context: { next: () => Promise<Response>, de
   if (user.id) {
     const store = getStore({ name: storeName(context.deploy?.context), consistency: 'strong' }) as unknown as Store
     // If saved projects can't be read, the page still opens, working from this browser as before
-    try { html = inject(html, await load(store, user), user.email || '') }
+    try { html = inject(html, await load(store, user), user.email || '', await list(store, user).catch(() => [])) }
     catch { /* nothing injected */ }
   }
   const headers = new Headers(res.headers)
